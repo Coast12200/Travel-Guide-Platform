@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索台灣 - 你的旅遊指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="50" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50%) translateY(-50%); }
+            100% { transform: translateX(-50%) translateY(-60%); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .section {
+            padding: 80px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .destinations {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .card-button {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .card-button:hover {
+            transform: scale(1.05);
+        }
+
+        .features {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 80px 0;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-header h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .game-area {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: slideInQuestion 0.5s ease-out;
+        }
+
+        .question-image {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 154, 158, 0.3);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            animation: correctAnswer 0.6s ease;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            animation: wrongAnswer 0.6s ease;
+        }
+
+        @keyframes correctAnswer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wrongAnswer {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes slideInQuestion {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .game-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            display: none;
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            display: none;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .result-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .result-emoji {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: celebrate 1s ease infinite alternate;
+        }
+
+        @keyframes celebrate {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scroll-indicator"></div>
+    
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">🌟 探索台灣</div>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#destinations">景點</a></li>
+                <li><a href="#game">小遊戲</a></li>
+                <li><a href="#features">特色</a></li>
+                <li><a href="#contact">聯絡</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>探索台灣之美</h1>
+            <p>發現令人驚嘆的景點，創造難忘的回憶</p>
+            <a href="#destinations" class="cta-button">開始探索</a>
+        </div>
+    </section>
+
+    <section id="destinations" class="section destinations">
+        <h2>熱門景點</h2>
+        <div class="destination-grid">
+            <div class="destination-card" onclick="showDestinationInfo('台北101', '台北市的地標建築，曾是世界最高建築，擁有絕佳的城市景觀。')">
+                <div class="card-image">🏢</div>
+                <div class="card-content">
+                    <h3>台北101</h3>
+                    <p>台北市的經典地標，俯瞰整個城市的絕佳位置</p>
+                    <a href="#" class="card-button">了解更多</a>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="showDestinationInfo('日月潭', '台灣最美麗的湖泊之一，被群山環繞，風景如畫。')">
+                <div class="card-image">🏞️</div>
+                <div class="card-content">
+                    <h3>日月潭</h3>
+                    <p>被群山環繞的美麗湖泊，台灣八景之一</p>
+                    <a href="#" class="card-button">了解更多</a>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="showDestinationInfo('阿里山', '著名的日出聖地，擁有壯麗的雲海和神木群。')">
+                <div class="card-image">🌲</div>
+                <div class="card-content">
+                    <h3>阿里山</h3>
+                    <p>日出、雲海、神木，三大奇景聞名國際</p>
+                    <a href="#" class="card-button">了解更多</a>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="showDestinationInfo('花蓮太魯閣', '壯麗的大理石峽谷，展現大自然的鬼斧神工。')">
+                <div class="card-image">⛰️</div>
+                <div class="card-content">
+                    <h3>花蓮太魯閣</h3>
+                    <p>壯麗的峽谷景觀，大自然的藝術傑作</p>
+                    <a href="#" class="card-button">了解更多</a>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="showDestinationInfo('墾丁國家公園', '台灣最南端的熱帶天堂，擁有美麗的海灘和珊瑚礁。')">
+                <div class="card-image">🏖️</div>
+                <div class="card-content">
+                    <h3>墾丁國家公園</h3>
+                    <p>台灣最南端的熱帶風情，陽光沙灘與海洋</p>
+                    <a href="#" class="card-button">了解更多</a>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="showDestinationInfo('九份老街', '山城中的懷舊老街，充滿歷史韻味與美食。')">
+                <div class="card-image">🏮</div>
+                <div class="card-content">
+                    <h3>九份老街</h3>
+                    <p>懷舊山城老街，品嚐道地小吃與茶香</p>
+                    <a href="#" class="card-button">了解更多</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="game" class="game-section">
+        <div class="section">
+            <h2>🎮 景點知識小遊戲</h2>
+            <div class="game-container">
+                <div class="game-header">
+                    <p>測試你對台灣景點的了解！回答問題來探索更多有趣的景點知識。</p>
+                </div>
+
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-number" id="current-score">0</span>
+                        <span>分數</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-number" id="current-question">0</span>
+                        <span>/ 10 題</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-number" id="streak">0</span>
+                        <span>連續答對</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="game-area" id="game-area">
+                    <div class="question-card" id="welcome-screen">
+                        <div class="question-image">🎯</div>
+                        <h3>歡迎來到景點知識大挑戰！</h3>
+                        <p class="question-text">準備好測試你對台灣美麗景點的了解了嗎？每答對一題可得10分，連續答對還有額外獎勵喔！</p>
+                        <div class="game-controls">
+                            <button class="game-btn start-btn" onclick="startGame()">開始遊戲</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="question-screen" style="display: none;">
+                        <div class="question-image" id="question-emoji">🏔️</div>
+                        <p class="question-text" id="question-text"></p>
+                        <div class="options-grid" id="options-container"></div>
+                        <div class="game-controls">
+                            <button class="game-btn next-btn" id="next-btn" onclick="nextQuestion()">下一題</button>
+                        </div>
+                    </div>
+
+                    <div class="result-screen" id="result-screen">
+                        <div class="result-emoji" id="result-emoji">🎉</div>
+                        <h3 class="result-title" id="result-title">遊戲結束！</h3>
+                        <p id="result-text"></p>
+                        <div class="game-controls">
+                            <button class="game-btn restart-btn" onclick="restartGame()">再玩一次</button>
+                            <button class="game-btn start-btn" onclick="backToWelcome()">返回首頁</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section features">
+        <h2>為什麼選擇我們</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🗺️</div>
+                <h3>專業導覽</h3>
+                <p>在地專家帶領，深度體驗台灣文化與自然之美</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🚌</div>
+                <h3>舒適交通</h3>
+                <p>提供舒適安全的交通服務，讓您輕鬆暢遊各大景點</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🍜</div>
+                <h3>美食體驗</h3>
+                <p>品嚐道地台灣美食，從夜市小吃到精緻料理</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📸</div>
+                <div>攝影服務</div>
+                <p>專業攝影師記錄您的美好時光，留下珍貴回憶</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <h2>聯絡我們</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">姓名</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">電子郵件</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">電話</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">訊息</label>
+                <textarea id="message" name="message" placeholder="請告訴我們您想了解的行程或有任何問題..." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">送出訊息</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 探索台灣. 版權所有. 讓我們一起發現台灣之美！</p>
+    </footer>
+
+    <script>
+        // 滾動指示器
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scroll-indicator').style.width = scrollPercent + '%';
+            
+            // 導航欄效果
+            const navbar = document.getElementById('navbar');
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 平滑滾動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 景點資訊彈窗
+        function showDestinationInfo(name, description) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: white;
+                    border-radius: 20px;
+                    padding: 2rem;
+                    max-width: 500px;
+                    margin: 2rem;
+                    text-align: center;
+                    animation: slideIn 0.3s ease;
+                ">
+                    <h2 style="color: #667eea; margin-bottom: 1rem;">${name}</h2>
+                    <p style="margin-bottom: 2rem; color: #666; line-height: 1.6;">${description}</p>
+                    <button onclick="this.closest('.modal').remove()" style="
+                        padding: 10px 20px;
+                        background: linear-gradient(45deg, #667eea, #764ba2);
+                        color: white;
+                        border: none;
+                        border-radius: 20px;
+                        cursor: pointer;
+                        font-size: 1rem;
+                    ">關閉</button>
+                </div>
+            `;
+            
+            modal.className = 'modal';
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+            
+            document.body.appendChild(modal);
+        }
+
+        // 表單提交
+        function handleSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // 模擬提交
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = '送出中...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('感謝您的訊息！我們會盡快與您聯絡。');
+                event.target.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // CSS 動畫樣式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            
+            @keyframes slideIn {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 景點知識遊戲
+        const gameQuestions = [
+            {
+                emoji: "🏢",
+                question: "台北101曾經是世界最高的建築，它有幾層樓？",
+                options: ["101層", "108層", "98層", "105層"],
+                correct: 0,
+                explanation: "台北101共有101層樓，這也是它名稱的由來！"
+            },
+            {
+                emoji: "🏞️",
+                question: "日月潭的名稱由來是什麼？",
+                options: ["形狀像日月", "傳說故事", "位於日月山下", "古代帝王命名"],
+                correct: 0,
+                explanation: "日月潭因湖面形狀像日月而得名，是台灣最美的湖泊之一。"
+            },
+            {
+                emoji: "🌲",
+                question: "阿里山最著名的是什麼？",
+                options: ["神木", "日出", "雲海", "以上皆是"],
+                correct: 3,
+                explanation: "阿里山以神木、日出、雲海、森林鐵路和櫻花聞名，被稱為五大奇景！"
+            },
+            {
+                emoji: "⛰️",
+                question: "太魯閣峽谷主要是由什麼岩石組成？",
+                options: ["花崗岩", "大理石", "砂岩", "火山岩"],
+                correct: 1,
+                explanation: "太魯閣峽谷主要由大理石組成，經過長期侵蝕形成壯麗的峽谷景觀。"
+            },
+            {
+                emoji: "🏖️",
+                question: "墾丁國家公園位於台灣的哪個方位？",
+                options: ["最北端", "最南端", "最東端", "最西端"],
+                correct: 1,
+                explanation: "墾丁位於台灣最南端，擁有熱帶氣候和美麗的海岸線。"
+            },
+            {
+                emoji: "🏮",
+                question: "九份老街在哪個時期最為繁榮？",
+                options: ["日治時期", "清朝", "民國初年", "黃金開採時期"],
+                correct: 3,
+                explanation: "九份在1890年代發現金礦後迅速繁榮，成為重要的黃金開採地。"
+            },
+            {
+                emoji: "🌸",
+                question: "阿里山櫻花季通常在什麼時候？",
+                options: ["1-2月", "3-4月", "5-6月", "7-8月"],
+                correct: 1,
+                explanation: "阿里山櫻花季在每年3-4月，是賞櫻的最佳時節。"
+            },
+            {
+                emoji: "🚂",
+                question: "阿里山森林鐵路的軌距是多少？",
+                options: ["762mm", "1067mm", "1435mm", "600mm"],
+                correct: 0,
+                explanation: "阿里山森林鐵路採用762mm窄軌，是世界著名的高山鐵路。"
+            },
+            {
+                emoji: "🌊",
+                question: "花蓮七星潭最特別的是什麼？",
+                options: ["七個星形湖泊", "鵝卵石海灘", "七座小島", "星形珊瑚礁"],
+                correct: 1,
+                explanation: "七星潭以美麗的鵝卵石海灘聞名，不是湖泊而是海灣。"
+            },
+            {
+                emoji: "🦋",
+                question: "茂林國家風景區最著名的生態景觀是什麼？",
+                options: ["螢火蟲", "紫斑蝶", "獨角仙", "鍬形蟲"],
+                correct: 1,
+                explanation: "茂林是紫斑蝶越冬的重要棲地，每年冬天都有壯觀的蝴蝶谷景象。"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let gameStarted = false;
+        let questionAnswered = false;
+
+        function startGame() {
+            gameStarted = true;
+            currentQuestionIndex = 0;
+            score = 0;
+            streak = 0;
+            questionAnswered = false;
+            updateScoreBoard();
+            updateProgress();
+            
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('question-screen').style.display = 'block';
+            document.getElementById('result-screen').style.display = 'none';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= gameQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = gameQuestions[currentQuestionIndex];
+            questionAnswered = false;
+            
+            document.getElementById('question-emoji').textContent = question.emoji;
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('next-btn').style.display = 'none';
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            updateProgress();
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (questionAnswered) return;
+            
+            questionAnswered = true;
+            const question = gameQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selectedIndex && selectedIndex !== question.correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                score += 10 + streak * 2; // 連續答對有獎勵分數
+                streak++;
+                showFeedback(true, question.explanation);
+            } else {
+                streak = 0;
+                showFeedback(false, question.explanation);
+            }
+
+            updateScoreBoard();
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+
+        function showFeedback(correct, explanation) {
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.style.cssText = `
+                position: absolute;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${correct ? 'linear-gradient(45deg, #4ecdc4, #44a08d)' : 'linear-gradient(45deg, #ff6b6b, #ff8e8e)'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                font-weight: bold;
+                animation: slideDown 0.5s ease;
+                z-index: 100;
+                max-width: 80%;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            `;
+            
+            feedbackDiv.innerHTML = `
+                <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">
+                    ${correct ? '🎉 答對了！' : '😅 答錯了！'}
+                </div>
+                <div style="font-size: 0.9rem; opacity: 0.9;">
+                    ${explanation}
+                </div>
+            `;
+            
+            document.getElementById('game-area').appendChild(feedbackDiv);
+            
+            setTimeout(() => {
+                feedbackDiv.remove();
+            }, 3000);
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= gameQuestions.length) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            
+            const percentage = (score / (gameQuestions.length * 10)) * 100;
+            let resultEmoji, resultTitle, resultText;
+            
+            if (percentage >= 90) {
+                resultEmoji = '🏆';
+                resultTitle = '太厲害了！';
+                resultText = `你獲得了 ${score} 分！你對台灣景點瞭若指掌，是真正的台灣通！`;
+            } else if (percentage >= 70) {
+                resultEmoji = '🌟';
+                resultTitle = '表現很棒！';
+                resultText = `你獲得了 ${score} 分！你對台灣景點有不錯的了解，繼續探索更多美景吧！`;
+            } else if (percentage >= 50) {
+                resultEmoji = '👍';
+                resultTitle = '還不錯！';
+                resultText = `你獲得了 ${score} 分！看來需要多多探索台灣的美麗景點了！`;
+            } else {
+                resultEmoji = '💪';
+                resultTitle = '加油！';
+                resultText = `你獲得了 ${score} 分！台灣還有很多美景等著你去發現呢！`;
+            }
+            
+            document.getElementById('result-emoji').textContent = resultEmoji;
+            document.getElementById('result-title').textContent = resultTitle;
+            document.getElementById('result-text').textContent = resultText;
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        function backToWelcome() {
+            gameStarted = false;
+            currentQuestionIndex = 0;
+            score = 0;
+            streak = 0;
+            updateScoreBoard();
+            updateProgress();
+            
+            document.getElementById('welcome-screen').style.display = 'block';
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+        }
+
+        function updateScoreBoard() {
+            document.getElementById('current-score').textContent = score;
+            document.getElementById('current-question').textContent = Math.min(currentQuestionIndex + 1, gameQuestions.length);
+            document.getElementById('streak').textContent = streak;
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestionIndex / gameQuestions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+
+        // 添加滑動動畫樣式
+        const gameStyle = document.createElement('style');
+        gameStyle.textContent += `
+            @keyframes slideDown {
+                from { 
+                    opacity: 0; 
+                    transform: translateX(-50%) translateY(-20px); 
+                }
+                to { 
+                    opacity: 1; 
+                    transform: translateX(-50%) translateY(0); 
+                }
+            }
+        `;
+        document.head.appendChild(gameStyle);
+
+        // 滾動動畫效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        // 觀察所有卡片和特色項目
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.destination-card, .feature-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
